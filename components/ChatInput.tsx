@@ -72,11 +72,11 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, onFileUploa
   }
 
   return (
-    <div className="bg-white border-t border-gray-200 p-4">
+    <div className="bg-[#06090F] border-t border-slate-800 p-4">
       <div className="relative">
         {needsUpload && (
-            <div className="absolute bottom-full left-0 w-full p-2 bg-yellow-100 border border-yellow-300 rounded-t-lg">
-                <p className="text-sm text-yellow-800 text-center">The specialist needs documents to proceed.</p>
+            <div className="absolute bottom-full left-0 w-full p-2 bg-amber-950/90 border border-amber-700/50 rounded-t-lg">
+                <p className="text-xs text-amber-200 text-center">The specialist needs documents to proceed.</p>
             </div>
         )}
         <div className="flex items-center space-x-3">
@@ -91,7 +91,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, onFileUploa
                     />
                     <button
                         onClick={triggerFileUpload}
-                        className="flex items-center justify-center bg-blue-100 text-blue-700 font-semibold px-4 py-2 rounded-lg hover:bg-blue-200 transition-colors whitespace-nowrap"
+                        className="flex items-center justify-center bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold px-3.5 py-2 rounded-lg hover:bg-emerald-500/25 transition-colors whitespace-nowrap text-xs"
                     >
                        <UploadIcon /> {uploadLabel}
                     </button>
@@ -102,7 +102,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, onFileUploa
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder={getPlaceholderText()}
-              className="flex-1 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+              className="flex-1 p-3 border border-slate-700 bg-[#0D131F] text-white placeholder:text-slate-500 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-transparent resize-none text-sm outline-none"
               rows={1}
               disabled={isLoading || needsUpload}
               style={{maxHeight: '100px'}}
@@ -110,7 +110,7 @@ export const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, onFileUploa
             <button
               onClick={handleSend}
               disabled={isLoading || !input.trim() || needsUpload}
-              className="bg-blue-600 text-white p-3 rounded-full hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors"
+              className="bg-emerald-600 text-white p-3 rounded-full hover:bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-600 disabled:cursor-not-allowed transition-colors"
             >
               <SendIcon />
             </button>

@@ -1,0 +1,72 @@
+{
+  "applications": [
+    {
+      "id": "AC-2026-5710",
+      "applicantName": "Demo Guest",
+      "loanType": "Personal Loan",
+      "amount": 590000,
+      "tenureMonths": 48,
+      "interestRate": 9.53,
+      "apr": 10.47,
+      "processingFee": 10443,
+      "monthlyEmi": 14831,
+      "stage": "SOFT_CHECK_PASSED",
+      "createdAt": "2026-12-17T17:31:05.751Z",
+      "updatedAt": "2026-12-17T17:31:05.751Z"
+    },
+    {
+      "id": "AC-2026-9938",
+      "applicantName": "Demo Guest",
+      "loanType": "Personal Loan",
+      "amount": 800000,
+      "tenureMonths": 36,
+      "interestRate": 10.99,
+      "apr": 12.23,
+      "processingFee": 14160,
+      "monthlyEmi": 26187,
+      "stage": "SOFT_CHECK_PASSED",
+      "createdAt": "2026-12-17T16:55:58.101Z",
+      "updatedAt": "2026-12-17T16:55:58.101Z"
+    },
+    {
+      "id": "AC-2026-8410",
+      "applicantName": "Aarav Sharma",
+      "loanType": "Home Loan",
+      "amount": 2500000,
+      "tenureMonths": 120,
+      "interestRate": 8.45,
+      "apr": 8.62,
+      "processingFee": 12500,
+      "monthlyEmi": 30930,
+      "stage": "SANCTIONED",
+      "createdAt": "2026-12-15T16:55:46.829Z",
+      "updatedAt": "2026-12-17T16:55:46.829Z"
+    },
+    {
+      "id": "AC-2026-8419",
+      "applicantName": "Priya Nair",
+      "loanType": "Business & SME Loan",
+      "amount": 1500000,
+      "tenureMonths": 48,
+      "interestRate": 12.5,
+      "apr": 13.45,
+      "processingFee": 26250,
+      "monthlyEmi": 39870,
+      "stage": "UNDERWRITING",
+      "createdAt": "2026-12-16T16:55:46.829Z",
+      "updatedAt": "2026-12-17T16:55:46.829Z"
+    }
+  ],
+  "grievances": [
+    {
+      "docketId": "GRO-2026-1042",
+      "applicantName": "Rohan Verma",
+      "category": "Foreclosure Statement Delay",
+      "description": "Requested zero-penalty floating rate foreclosure letter for Auto Loan.",
+      "status": "IN_REVIEW",
+      "nodalOfficer": "Meera Krishnan (Principal Nodal Officer)",
+      "slaDeadline": "2027-01-16T16:55:46.829Z",
+      "createdAt": "2026-12-14T16:55:46.829Z"
+    }
+  ]
+}

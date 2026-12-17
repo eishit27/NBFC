@@ -1,4 +1,5 @@
 import React, { useState, useRef, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Webcam from "react-webcam";
 
 /** * SECTION SCHEMA: 
@@ -19,7 +20,8 @@ const KYC_STAGES = [
 ];
 
 export const KYCForm: React.FC = () => {
-  const [formData, setFormData] = useState<Record<string, any>>({});
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState<Record<string, string | boolean>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [gps, setGps] = useState<string>("");
   const [selfie, setSelfie] = useState<string | null>(null);
@@ -48,14 +50,15 @@ export const KYCForm: React.FC = () => {
     }
   }, [webcamRef]);
 
-  const handleInputChange = (id: string, value: any) => {
+  const handleInputChange = (id: string, value: string | boolean) => {
     setFormData(prev => ({ ...prev, [id]: value }));
   };
 
   /** 3. FINANCIAL COMPLIANCE GATES */
   const handleFinalSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData.idType === 'PAN Card' && (!formData.idNumber || formData.idNumber.length < 10)) {
+    const idNum = typeof formData.idNumber === 'string' ? formData.idNumber : '';
+    if (formData.idType === 'PAN Card' && idNum.length < 10) {
       alert("Error: Valid PAN is mandatory for financial onboarding.");
       return;
     }
@@ -68,7 +71,7 @@ export const KYCForm: React.FC = () => {
 
   /** 5. GENERATE CERTIFIED OUTPUT (.TXT) */
   const downloadAndExit = () => {
-    const summary = `TATA CAPITAL CERTIFIED KYC DATA\n\n` + 
+    const summary = `AURELIA CAPITAL CERTIFIED KYC DATA\n\n` + 
       Object.entries(formData).map(([k, v]) => `${k.toUpperCase()}: ${v}`).join('\n');
     
     const blob = new Blob([summary], { type: 'text/plain' });
@@ -78,16 +81,16 @@ export const KYCForm: React.FC = () => {
     link.click();
 
     localStorage.setItem('kycStatus', 'COMPLETED');
-    window.location.href = "http://localhost:5173"; 
+    navigate('/');
   };
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
-        <div className="bg-white p-12 rounded-none shadow-2xl max-w-xl w-full text-center border-t-8 border-orange-600">
-          <h2 className="text-4xl font-black text-orange-600 mb-6 uppercase">Submission Successful</h2>
-          <p className="text-gray-500 mb-10 font-bold">Your Digital KYC is now under AI review for loan processing.</p>
-          <button onClick={downloadAndExit} className="w-full bg-orange-600 text-white py-5 rounded-none font-black text-xl hover:bg-orange-700 transition-all">
+      <div className="min-h-screen bg-[#06090F] flex items-center justify-center p-6">
+        <div className="max-w-xl w-full text-center space-y-6">
+          <h2 className="text-3xl font-black text-emerald-400 uppercase">Submission Successful</h2>
+          <p className="text-slate-400 text-sm">Your Digital KYC is now verified for Aurelia Capital loan processing.</p>
+          <button onClick={downloadAndExit} className="px-8 py-4 rounded-full bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500 transition-all">
             Download Summary & Return
           </button>
         </div>
@@ -96,36 +99,35 @@ export const KYCForm: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#fff7ed] py-16 px-6">
-      {/* 4. SPACIOUS SINGLE COLUMN UI (max-w-4xl) */}
-      <div className="max-w-4xl mx-auto bg-white rounded-none shadow-2xl border border-gray-200 overflow-hidden">
-        <div className="bg-orange-600 p-12 text-white">
-          <h1 className="text-4xl font-black uppercase tracking-widest">Digital KYC Portal</h1>
-          <p className="text-orange-100 mt-2 font-bold opacity-90">RBI V-CIP COMPLIANT | SECURE ENCRYPTION</p>
+    <div className="min-h-screen bg-[#06090F] py-16 px-6 text-slate-100">
+      <div className="max-w-4xl mx-auto">
+        <div className="border-b border-white/10 pb-8 text-white">
+          <h1 className="text-3xl font-black uppercase tracking-widest">Aurelia Capital — Digital KYC Portal</h1>
+          <p className="text-emerald-400 mt-2 text-xs font-bold uppercase tracking-wider">RBI V-CIP COMPLIANT | SECURE ENCRYPTION</p>
         </div>
 
-        <form onSubmit={handleFinalSubmit} className="p-12 space-y-16">
+        <form onSubmit={handleFinalSubmit} className="pt-10 space-y-12">
           {KYC_STAGES.filter(s => s.fields.length > 0).map((stage, idx) => (
-            <div key={idx} className="space-y-8">
-              <h3 className="text-xl font-black text-gray-800 uppercase border-l-8 border-orange-500 pl-6 tracking-tighter">
+            <div key={idx} className="space-y-6">
+              <h3 className="text-lg font-bold text-white uppercase border-l-2 border-emerald-500 pl-4">
                 {stage.title}
               </h3>
-              <div className="grid grid-cols-1 gap-8">
+              <div className="grid grid-cols-1 gap-6">
                 {stage.fields.map(f => (
                   <div key={f.id} className="space-y-2">
-                    <label className="block text-xs font-black text-gray-500 uppercase tracking-widest">{f.label}</label>
+                    <label className="block text-xs font-bold text-slate-400 uppercase tracking-widest">{f.label}</label>
                     {f.type === 'select' ? (
-                      <select required={f.required} onChange={(e) => handleInputChange(f.id, e.target.value)} className="w-full p-5 rounded-none border-2 border-gray-200 outline-none focus:ring-2 focus:ring-orange-500 bg-white text-lg font-medium">
-                        <option value="">Select Option...</option>
-                        {f.options?.map(o => <option key={o} value={o}>{o}</option>)}
+                      <select required={f.required} onChange={(e) => handleInputChange(f.id, e.target.value)} className="w-full py-3 border-b border-slate-800 outline-none focus:border-emerald-400 bg-transparent text-white text-sm font-medium">
+                        <option value="" className="bg-[#06090F]">Select Option...</option>
+                        {f.options?.map(o => <option key={o} value={o} className="bg-[#06090F]">{o}</option>)}
                       </select>
                     ) : f.type === 'checkbox' ? (
-                      <div className="flex items-center gap-6 p-8 bg-gray-50 border border-gray-100 cursor-pointer">
-                        <input type="checkbox" required={f.required} onChange={(e) => handleInputChange(f.id, e.target.checked)} className="h-6 w-6 accent-orange-600" />
-                        <span className="text-xs font-bold text-gray-600 uppercase leading-loose">I Agree to the Terms & Declarations</span>
-                      </div>
+                      <label className="flex items-center gap-4 py-3 cursor-pointer">
+                        <input type="checkbox" required={f.required} onChange={(e) => handleInputChange(f.id, e.target.checked)} className="h-5 w-5 accent-emerald-500" />
+                        <span className="text-xs font-semibold text-slate-300 uppercase">I Agree to the Terms & Declarations</span>
+                      </label>
                     ) : (
-                      <input type={f.type} required={f.required} defaultValue={f.defaultValue} onChange={(e) => handleInputChange(f.id, e.target.value)} className="w-full p-5 rounded-none border-2 border-gray-200 outline-none focus:ring-2 focus:ring-orange-500 bg-white text-lg font-medium" placeholder={`Enter ${f.label}`} />
+                      <input type={f.type} required={f.required} defaultValue={f.defaultValue} onChange={(e) => handleInputChange(f.id, e.target.value)} className="w-full py-3 border-b border-slate-800 outline-none focus:border-emerald-400 bg-transparent text-white text-sm font-medium" placeholder={`Enter ${f.label}`} />
                     )}
                   </div>
                 ))}
@@ -134,34 +136,34 @@ export const KYCForm: React.FC = () => {
           ))}
 
           {/* 3. LIVE VIDEO KYC - CENTERED COMPLIANCE BLOCK */}
-          <div className="bg-orange-50 p-10 border-2 border-orange-100">
-            <h3 className="text-xl font-black text-orange-800 uppercase mb-10 tracking-widest text-center">08. Live Video KYC & Geo-Tagging</h3>
-            <div className="flex flex-col gap-10">
-              <div className="w-full aspect-video bg-black border-4 border-orange-600 shadow-2xl relative overflow-hidden mx-auto">
+          <div className="pt-8 border-t border-white/10">
+            <h3 className="text-base font-bold text-emerald-400 uppercase mb-6 tracking-widest">08. Live Video KYC & Geo-Tagging</h3>
+            <div className="flex flex-col gap-6">
+              <div className="w-full aspect-video bg-black rounded-2xl relative overflow-hidden mx-auto">
                 {!selfie ? (
                   <Webcam ref={webcamRef} audio={false} screenshotFormat="image/jpeg" className="w-full h-full object-cover" />
                 ) : (
                   <img src={selfie} className="w-full h-full object-cover" alt="Captured Selfie" />
                 )}
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <button type="button" onClick={takeSelfie} className="w-full bg-orange-600 text-white py-5 font-black uppercase text-sm shadow-xl active:scale-95 transition-all">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button type="button" onClick={takeSelfie} className="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-3.5 rounded-full font-bold uppercase text-xs transition-all">
                   {selfie ? "Retake Live Selfie" : "Capture Verification Image"}
                 </button>
-                <button type="button" onClick={captureLocation} className="w-full border-4 border-orange-600 text-orange-600 py-5 font-black uppercase text-sm hover:bg-orange-600 hover:text-white transition-all">
-                  Verify GPS Location
+                <button type="button" onClick={captureLocation} className="w-full text-emerald-400 hover:text-emerald-300 py-3.5 font-bold uppercase text-xs transition-all">
+                  Verify GPS Location &rarr;
                 </button>
               </div>
-              {gps && <p className="bg-green-600 text-white p-4 text-center font-mono text-xs font-bold uppercase tracking-widest">SECURE GEO-TAG LOCKED: {gps}</p>}
+              {gps && <p className="text-emerald-400 font-mono text-xs font-bold uppercase tracking-widest">SECURE GEO-TAG LOCKED: {gps}</p>}
             </div>
           </div>
 
-          <button type="submit" className="w-full bg-orange-600 text-white py-8 rounded-none font-black text-3xl uppercase shadow-2xl hover:bg-black transition-all transform hover:-translate-y-1 active:scale-[0.99]">
+          <button type="submit" className="w-full bg-white text-[#06090F] py-4 rounded-full font-black text-base uppercase hover:bg-emerald-400 transition-all">
             Submit Application
           </button>
 
           <p className="text-center text-[10px] font-black text-gray-400 uppercase opacity-50">
-            Internal Ref: V-CIP/2025/TATA-CAPITAL-SECURE |
+            Internal Ref: V-CIP/2025/AURELIA-CAPITAL-SECURE
           </p>
         </form>
       </div>
